@@ -1,0 +1,51 @@
+# @package     Callcentre Management
+# @author      Alwyn C. Joubert
+# @title       IT operations manager
+# @copyright   Copyright (c) 2024
+# @license     Proprietary License
+name: Tests
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  php:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['8.2', '8.3', '8.4']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: bridge/package-lock.json
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: curl, intl, mbstring, dom
+          coverage: none
+      - run: npm ci --ignore-scripts
+        working-directory: bridge
+      - run: composer install --no-interaction --prefer-dist
+      - run: composer validate --strict
+      - run: composer test
+  bridge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: bridge/package-lock.json
+      - run: npm ci --ignore-scripts
+        working-directory: bridge
+      - run: npm run check
+        working-directory: bridge
+      - run: npm test
+        working-directory: bridge
+      - run: npm audit --omit=dev --audit-level=high
+        working-directory: bridge
+
+# // Colossians 3:23 - Whatever you do, work at it with all your heart.

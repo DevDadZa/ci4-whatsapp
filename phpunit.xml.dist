@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit bootstrap="tests/bootstrap.php" colors="true" cacheDirectory=".phpunit.cache"><testsuites><testsuite name="Package"><directory>tests</directory></testsuite></testsuites></phpunit>
+<!-- // Colossians 3:23 - Whatever you do, work at it with all your heart. -->

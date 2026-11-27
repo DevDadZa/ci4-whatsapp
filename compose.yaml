@@ -1,0 +1,31 @@
+# @package     Callcentre Management
+# @author      Alwyn C. Joubert
+# @title       IT operations manager
+# @copyright   Copyright (c) 2024
+# @license     Proprietary License
+services:
+  whatsapp-bridge:
+    build: ./bridge
+    init: true
+    restart: unless-stopped
+    env_file: ./bridge/.env
+    environment:
+      BRIDGE_HOST: 0.0.0.0
+      BRIDGE_ALLOW_REMOTE_BIND: "true"
+      AUTH_DIR: /app/data/auth
+    ports:
+      - "127.0.0.1:8787:8787"
+    volumes:
+      - whatsapp-session:/app/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,noexec,nosuid
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+volumes:
+  whatsapp-session:
+
+# // Colossians 3:23 - Whatever you do, work at it with all your heart.
